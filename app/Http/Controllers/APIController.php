@@ -13,29 +13,37 @@ use Illuminate\Support\Str;
 
 class APIController extends Controller
 {
-    public function syncById(int $id)
+    public function syncById(int $id, $returnJson = true)
+    {
+        $result = $this->doSync($id);
+
+        if ($returnJson) {
+            return response()->json($result);
+        }
+
+        return $result;
+    }
+
+    private function doSync(int $id)
     {
         set_time_limit(0);
         ini_set('max_execution_time', 0);
 
-        // cari sumber API
         $source = ApiSource::findOrFail($id);
 
-        // fetch API pertama (cek koneksi)
         $response = Http::withoutVerifying()->get($source->api_url);
 
         if (!$response->ok()) {
-            return response()->json(['error' => 'Fetch CKAN API failed'], 500);
+            return ['error' => 'Fetch CKAN API failed'];
         }
 
         $data = $response->json();
         $count = $data['result']['count'] ?? 0;
 
         if ($count === 0) {
-            return response()->json(['message' => 'Tidak ada data untuk disinkronkan']);
+            return ['message' => 'Tidak ada data untuk disinkronkan'];
         }
 
-        // proses paging
         $start = 0;
         $rows = 100;
 
@@ -51,7 +59,7 @@ class APIController extends Controller
             $results = $data['result']['results'] ?? [];
 
             foreach ($results as $dataset) {
-                // Simpan organization
+                // === ORGANIZATION ===
                 if (!empty($dataset['organization']) && is_array($dataset['organization'])) {
                     Organization::updateOrCreate(
                         ['id' => $dataset['organization']['id']],
@@ -68,7 +76,7 @@ class APIController extends Controller
                     );
                 }
 
-                // Simpan dataset
+                // === DATASET ===
                 $ds = Dataset::updateOrCreate(
                     ['id' => $dataset['id'] ?? Str::uuid()->toString()],
                     [
@@ -97,8 +105,8 @@ class APIController extends Controller
                     ]
                 );
 
-                // Simpan resources
-                if (!empty($dataset['resources']) && is_array($dataset['resources'])) {
+                // === RESOURCES ===
+                if (!empty($dataset['resources'])) {
                     foreach ($dataset['resources'] as $res) {
                         Resource::updateOrCreate(
                             ['id' => $res['id'] ?? Str::uuid()->toString()],
@@ -121,8 +129,8 @@ class APIController extends Controller
                     }
                 }
 
-                // Simpan tags + pivot
-                if (!empty($dataset['tags']) && is_array($dataset['tags'])) {
+                // === TAGS ===
+                if (!empty($dataset['tags'])) {
                     foreach ($dataset['tags'] as $tag) {
                         Tag::updateOrCreate(
                             ['id' => $tag['id'] ?? Str::uuid()->toString()],
@@ -131,8 +139,6 @@ class APIController extends Controller
                                 'display_name' => $tag['display_name'] ?? '',
                                 'state' => $tag['state'] ?? null,
                                 'vocabulary_id' => $tag['vocabulary_id'] ?? null,
-                                'created_at' => $tag['created_at'] ?? null,
-                                'updated_at' => $tag['updated_at'] ?? null
                             ]
                         );
                         $ds->tags()->syncWithoutDetaching([$tag['id']]);
@@ -143,6 +149,6 @@ class APIController extends Controller
             $start += $rows;
         } while ($start < $count);
 
-        return response()->json(['message' => 'Sync completed']);
+        return ['message' => "Sync completed for {$source->name}"];
     }
 }

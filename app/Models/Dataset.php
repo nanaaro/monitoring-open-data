@@ -12,6 +12,9 @@ class Dataset extends Model
 {
     use HasUuids;
 
+    protected $table = 'datasets';
+    protected $keyType = 'string';
+    public $incrementing = false;
     public $timestamps = false;
 
     protected $fillable = [
@@ -49,16 +52,16 @@ class Dataset extends Model
 
     public function organization()
     {
-        return $this->belongsTo(Organization::class, 'organization_id');
+        return $this->belongsTo(Organization::class, 'organization_id', 'id');
     }
 
     public function resources()
     {
-        return $this->hasMany(Resource::class, 'package_id');
+        return $this->hasMany(Resource::class, 'package_id', 'id');
     }
 
     public function tags()
     {
-        return $this->belongsToMany(Tag::class, 'dataset_tags');
+        return $this->belongsToMany(Tag::class, 'dataset_tags', 'dataset_id', 'tag_id');
 }
 }

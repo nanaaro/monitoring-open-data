@@ -9,6 +9,11 @@ class Apisource extends Model
 {
     use HasFactory;
     protected $table = 'api_sources';
+    protected $primaryKey = 'id';
+    protected $keyType = 'string';
+    public $incrementing = false;
+    
+
     protected $fillable = [
         'id',
         'organization_id',
@@ -18,6 +23,6 @@ class Apisource extends Model
 
     public function organization()
     {
-        return $this->belongsTo(Organization::class, 'organization_id');
+        return $this->belongsTo(Organization::class, 'organization_id', 'id');
     }
 }

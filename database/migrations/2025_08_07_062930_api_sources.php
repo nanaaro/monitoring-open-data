@@ -9,7 +9,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('api_sources', function (Blueprint $table) {
-    $table->id();
+    $table->uuid('id')->primary();
     $table->uuid('organization_id');
     $table->string('name');
     $table->text('api_url');

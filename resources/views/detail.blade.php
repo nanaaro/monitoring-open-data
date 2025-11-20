@@ -7,15 +7,12 @@
 <div class="dataset-section">
     <!-- Kolom kiri -->
     <div class="dataset-left">
-        <img src="{{ asset('css/assets/diskominfo.png') }}" alt="Logo" class="dataset-logo">
-        <h5 class="nama-odp"> Dinas Komunikasi dan Informatika</h5>
+        <img src="{{ 'https://data.jatengprov.go.id/uploads/group/' . $resource->dataset->organization->image_url }}" alt="Logo" class="dataset-logo">
+        <h5 class="nama-odp"> {{ $resource->dataset->organization->title }} </h5>
         <div class="dataset-buttons">
-            <button class="btn detail">
-                <i class="fas fa-code"></i> Lihat JSON
-            </button>
-            <button class="btn detail">
+            <a href="{{ $resource->url }}" class="btn detail" download>
                 <i class="fas fa-download"></i> Unduh Sekarang
-            </button>
+            </a>
         </div>
     </div>
 
@@ -25,50 +22,28 @@
             {{ $resource->name }}
         </h2>
         <p class="dataset-desc">
-            Total keseluruhan lembaga penyiaran yang didirikan oleh pemerintah daerah (provinsi/kabupaten/kota) dan berstatus sebagai lembaga publik non-komersial.
+            {{ $resource->description }}
         </p>
-
-        <h4 class="dataset-component">Komponen:</h4>
-        <ul>
-            <li> periode_data: Penjelasan Periode Data (1 Tahun Sekali)</li>
-            <li> tahun: Tahun investasi</li>
-            <li> jenis_investasi: Jenis investasi PMA dan PMDN</li>
-            <li> nilai_investasi: Nilai investasi dalam 1 tahun. PMA dalam $ dan PMDN dalam Rp</li>
-            <li> persentase: Perbandingan persentase tiap tahun</li>
-        </ul>
-
-        <div class="tag-container">
-            <div class="tag-section">
-                <h4>Topik:</h4>
-                <span class="tag">Penanaman Modal</span>
-            </div>
-
-            <div class="tag-section">
-                <h4>Tag:</h4>
-                <span class="tag">Perkembangan</span>
-                <span class="tag">Penanaman Modal</span>
-                <span class="tag">PMA</span>
-                <span class="tag">PMDN</span>
-            </div>
-        </div>
 
         <h4 class="dataset-metadata">Metadata:</h4>
         <ul class="data-list">
-            <li>Metadata Dibuat: 17 Februari 2025</li>
-            <li>Metadata Diperbarui: 27 Februari 2025</li>
-            <li>Filedata Diperbarui: 25 Februari 2025</li>
-            <li>Sifat Data: Terbuka</li>
-            <li>Jadwal Pemutakhiran: 1 Tahun Sekali</li>
-            <li>Ukuran: Persentase</li>
-            <li>Satuan: Persen</li>
-            <li>Kontak: pusdatinpmptsp@jawatengah.go.id</li>
-            <li>Sumber Data:<br>Dinas Penanaman Modal dan Pelayanan Terpadu Satu Pintu</li>
+            <li>Data Dibuat: {{ $resource->created }}</li>
+            <li>Sifat Data: {{ $resource->private == 0 ? 'Terbuka' : 'Terbatas' }}</li>
+            <li>Data Diperbarui: {{ $resource->last_modified }}</li>
+            <li>Ukuran: {{ $resource->size }}</li>
+            <li>Metadata Diperbarui: {{ $resource->metadata_modified }}</li>
+            <li>Format: {{ $resource->format}}</li>
         </ul>
+
+        <h4 class="dataset-metadata">Author:</h4>
+        <ul class="data-list">
+            <li>Author: {{ $resource->dataset->author }}</li>
+            <li>Kontak Author: {{ $resource->dataset->author_email }}</li>
     </div>
 </div>
->
 
-<div class="col-lg-6 grid-margin stretch-card top-0">
+
+{{-- <div class="col-lg-6 grid-margin stretch-card top-0">
   <div class="card">
     <div class="card-body">
       <div class="table-responsive">
@@ -112,6 +87,6 @@
         </div>
     </div>
   </div>
-</div>
+</div> --}}
 
 @endsection

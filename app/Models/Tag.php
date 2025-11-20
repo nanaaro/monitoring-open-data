@@ -21,6 +21,6 @@ class Tag extends Model
 
     public function datasets()
     {
-        return $this->belongsToMany(Dataset::class, 'dataset_tags');
+        return $this->belongsToMany(Dataset::class, 'dataset_tags', 'tag_id', 'dataset_id');
     }
 }

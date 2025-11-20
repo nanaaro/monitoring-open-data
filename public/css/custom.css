@@ -287,7 +287,7 @@ body{
 }
 
 .nama-odp {
-    font-size: 14px;
+    font-size: 16px;
     font-weight: bold;
     color: #1f1f1f;
     margin-top:6px;
@@ -297,17 +297,18 @@ body{
     display: flex;
     gap: 6px;
     margin-top: 6px;
+    margin-left: 27px;
 }
 
 .dataset-buttons .btn.detail {
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 7px;
     background-color: #3498db;
     color: white;
     border: none;
     padding: 2px 8px;
-    font-size: 0.7rem;
+    font-size: 0.9rem;
     border-radius: 20px;
     cursor: pointer;
     transition: background-color 0.2s ease;
@@ -339,20 +340,20 @@ body{
 }
 
 .dataset-title {
-    font-size: 16px;
+    font-size: 20px;
     font-weight: bold;
     color: #333;
     margin-bottom: 6px;
 }
 
 .dataset-desc {
-    font-size: 13px;
+    font-size: 16px;
     color: #333;
     margin-bottom: 13px;
 }
 
 .dataset-component {
-    font-size: 13px;
+    font-size: 16px;
     font-weight: bold;
     color: #333;
     margin-bottom: 6px;
@@ -362,7 +363,7 @@ body{
     list-style: disc;
     padding-left: 2rem;
     margin-top: 0.3rem;
-    font-size: 13px;
+    font-size: 16px;
 }
 
 .dataset-component + ul li {
@@ -392,7 +393,7 @@ body{
 
 .dataset-metadata{
     margin-top: 15px;
-    font-size: 13px;
+    font-size: 16px;
     font-weight: bold;
     color: #333;
     margin-bottom: 6px;
@@ -404,7 +405,7 @@ body{
     gap: 5px 10px;
     list-style: disc;
     padding-left: 20px;
-    font-size: 13px;
+    font-size: 14px;
 }
 
 .data-list li {

@@ -3,18 +3,17 @@ document.addEventListener("DOMContentLoaded", function () {
     const label   = document.getElementById("calendarLabel");
     const input   = document.getElementById("datepicker");
     const wrapper = document.getElementById("calendarWrapper");
-    const btn     = document.getElementById("btnCalendar"); // optional, kalau ada
+    const btn     = document.getElementById("btnCalendar");
 
-    if (!form || !input) return; // guard
+    if (!form || !input) return;
 
     const opts = {
         mode: "range",
-        dateFormat: "F Y",           // harus match parser di controller
+        dateFormat: "F Y",
         onChange(selectedDates, dateStr) {
             if (dateStr && label) label.textContent = dateStr;
         },
         onClose(selectedDates, dateStr) {
-            // submit kalau ada value (biar nggak nge-trigger submit saat cancel)
             if (dateStr && form) form.submit();
         },
         appendTo: wrapper || undefined

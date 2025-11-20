@@ -8,6 +8,8 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use App\Models\Organization;
 use App\Models\ApiSource;
+use Maatwebsite\Excel\Facades\Excel;
+use App\Exports\ApiSourcesExport;
 
 class MonitoringController extends Controller
 {
@@ -108,5 +110,32 @@ public function index(Request $request)
     $organizations = Organization::all();
 
     return view('monitoring', compact('resources', 'periodeLabel', 'organizations'));
+}
+
+public function export(Request $request)
+{
+   $filters = $request->all();
+
+    // default filename
+    $filename = 'dataset.xlsx';
+
+    // Kalau ada filter created
+    if (!empty($filters['created'])) {
+        $dateInput = $filters['created'];
+
+        if (str_contains($dateInput, " to ")) {
+            [$start, $end] = explode(" to ", $dateInput);
+
+            $startDate = \Carbon\Carbon::parse("1 " . $start)->translatedFormat('M-Y');
+            $endDate   = \Carbon\Carbon::parse("1 " . $end)->translatedFormat('M-Y');
+
+            $filename = "Dataset periode {$startDate} sampai {$endDate}.xlsx";
+        } else {
+            $periode = \Carbon\Carbon::parse("1 " . $dateInput)->translatedFormat('M-Y');
+            $filename = "Dataset periode {$periode}.xlsx";
+        }
+    }
+
+    return \Maatwebsite\Excel\Facades\Excel::download(new \App\Exports\ApiSourcesExport($filters), $filename);
 }
 }

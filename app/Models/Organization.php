@@ -9,6 +9,9 @@ class Organization extends Model
 {
     use HasUuids;
 
+    protected $table = 'organizations';
+    protected $keyType = 'string';
+    public $incrementing = false;
     public $timestamps = false;
 
     protected $fillable = [
@@ -30,11 +33,11 @@ class Organization extends Model
 
     public function datasets()
     {
-        return $this->hasMany(Dataset::class, 'organization_id');
+        return $this->hasMany(Dataset::class, 'organization_id', 'id');
     }
 
      public function apiSources()
     {
-        return $this->hasMany(ApiSource::class, 'organization_id');
+        return $this->hasMany(ApiSource::class, 'organization_id', 'id');
     }
 }

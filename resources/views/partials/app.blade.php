@@ -20,6 +20,7 @@
     {{-- Plugins --}}
     <link href="https://fonts.googleapis.com/css2?family=Nunito&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body class="bg-white-50 text-gray-900">
     <div>
@@ -29,7 +30,7 @@
         </aside>
 
         <!-- Main Area -->
-        <div class="ml-64 flex flex-col min-h-screen bg-gray"> <!-- 16rem = 64 Tailwind -->
+        <div class="ml-64 flex flex-col min-h-screen bg-gray"> 
 
             <!-- Navbar -->
             <header class="h-16 bg-white border-b shadow flex items-center px-4">
